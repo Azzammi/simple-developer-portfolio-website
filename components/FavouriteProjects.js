@@ -1,8 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import ProjectCard from "./ProjectCard";
+import userData from "@constants/data";
 
 export default function FavouriteProjects() {
+  const favourites = userData.projects.filter((p) => p.favourite);
   return (
     <div className="bg-[#F1F1F1] -mt-40 dark:bg-gray-900">
       <div className="max-w-6xl mx-auto">
@@ -34,74 +36,15 @@ export default function FavouriteProjects() {
         </header>
 
         {/* Grid starts here */}
-        <div className="grid md:grid-cols-3 gap-8 lg:-mt-8 pb-40">
-          {/* Single card */}
-          <Link
-            href="https://treetan.com"
-            className="w-full block col-span-3 shadow-2xl"
-          >
-            <div className="relative overflow-hidden">
-              <Image
-                src="/Treetan.png"
-                alt="Treetan"
-                width={1500}
-                height={1500}
-                className="transform hover:scale-125 transition duration-2000 ease-out"
-                priority
-              />
-              <h1 className="absolute top-10 left-10 text-gray-50 font-bold text-xl bg-red-1000 rounded-md px-2">
-                Treetan
-              </h1>
-              <h1 className="absolute bottom-10 left-10 text-gray-50 font-bold text-xl">
-                01
-              </h1>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:-mt-8 pb-40 mx-4 md:mx-0">
+          {favourites.map((project, idx) => (
+            <div
+              key={project.title}
+              className={idx === 0 ? "md:col-span-2" : ""}
+            >
+              <ProjectCard project={project} number={idx + 1} large={idx === 0} />
             </div>
-          </Link>
-          {/* Single card */}
-          <Link
-            href="http://tas2019-176.com/"
-            className="w-full block col-span-3  sm:col-span-2 shadow-2xl"
-          >
-            <div className="relative overflow-hidden">
-              {/* <div className="overlay absolute inset-0 bg-black bg-opacity-70 z-10"></div> */}
-              <Image
-                src="/TASSystem.png"
-                alt="Accounting"
-                width={1000}
-                height={1000}
-                priority
-                className="transform hover:scale-125 transition duration-2000 ease-out"
-              />
-              <h1 className="absolute top-10 left-10 text-gray-50 font-bold text-xl bg-red-500 rounded-md px-2">
-                TAS Accounting
-              </h1>
-              <h1 className="absolute bottom-10 left-10 text-gray-50 font-bold text-xl">
-                02
-              </h1>
-            </div>
-          </Link>
-          <Link
-            href="https://rescueremovals.com"
-            className="w-full block col-span-3 sm:col-span-1  object-cover"
-          >
-            <div className="relative overflow-hidden shadow-2xl">
-              {/* <div className="overlay absolute inset-0 bg-black bg-opacity-70 z-10"></div> */}
-              <Image
-                src="/Rescue-Removals.png"
-                alt="Rescue Removals"
-                width={500}
-                height={500}
-                priority
-                className="transform hover:scale-125 transition duration-2000 ease-out object-cover shadow-2xl"
-              />
-              <h1 className="absolute top-10 left-10 text-gray-50 font-bold text-xl bg-red-500 rounded-md px-2">
-                Rescue Removals
-              </h1>
-              <h1 className="absolute bottom-10 left-10 text-gray-50 font-bold text-xl">
-                04
-              </h1>
-            </div>
-          </Link>
+          ))}
         </div>
       </div>
     </div>

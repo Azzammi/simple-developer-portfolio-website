@@ -10,8 +10,8 @@ import userData from "@constants/data";
 export default function Home({ repositories }) {
   return (
     <ContainerBlock
-      title="Muhammad Luthfi Azzammi - Developer, Project Manager"
-      description="Explore the digital craftsmanship of a versatile Full Stack Developer whose hands-on experience in backend wizardry and project leadership brings ideas to life. Join the journey of innovation and collaborative success with Luthfi"
+      title="Muhammad Luthfi Azzammi - Forward Deployed Engineer & CTO"
+      description="Customer-facing software engineer with 9+ years taking requirements from discovery to live production in Laravel, Vue.js, React and AWS. CTO at Treetan and Full Stack Developer at Physiomobile."
     >
       <Hero />
       <FavouriteProjects />
