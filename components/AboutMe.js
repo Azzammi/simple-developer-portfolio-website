@@ -22,7 +22,7 @@ export default function AboutMe() {
               className="bg-red-500 rounded-md px-2 py-1 text-white"
               href={userData.about.currentProjectUrl}
             >
-              {userData.about.currentProject} ✈️
+              {userData.about.currentProject}
             </Link>
           </span>
         </div>
@@ -132,111 +132,27 @@ export default function AboutMe() {
             <h1 className="bg-red-500 text-3xl rounded-md px-2 py-1 inline-block font-bold text-gray-50">
               Tech Stack
             </h1>
-            <div className="flex flex-row flex-wrap mt-8">
-              <Image
-                src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/javascript/javascript.png"
-                alt="Javascript"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/php/php.png"
-                alt="PHP"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/html/html.png"
-                alt="HTML"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/css/css.png"
-                alt="CSS"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/vue/vue.png"
-                alt="VueJS"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://user-images.githubusercontent.com/25181517/192108372-f71d70ac-7ae6-4c0d-8395-51d8870c2ef0.png"
-                alt="Git"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://user-images.githubusercontent.com/25181517/183896128-ec99105a-ec1a-4d85-b08b-1aa1620b2046.png"
-                alt="MySQL"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://github-production-user-asset-6210df.s3.amazonaws.com/25181517/276620225-afcf1c98-544e-41fb-bf44-edba5e62809a.png"
-                alt="Laravel"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://user-images.githubusercontent.com/25181517/183897015-94a058a6-b86e-4e42-a37f-bf92061753e5.png"
-                alt="ReactJS"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://github-production-user-asset-6210df.s3.amazonaws.com/136815194/254798345-5f8c622c-c217-4649-b0a9-7e0ee24bd704.png"
-                alt="Next"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="https://user-images.githubusercontent.com/25181517/183568594-85e280a7-0d7e-4d1a-9028-c8c2209e073c.png"
-                alt="NodeJS"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="
-                https://user-images.githubusercontent.com/25181517/117208740-bfb78400-adf5-11eb-97bb-09072b6bedfc.png"
-                alt="Postgre"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="
-                https://user-images.githubusercontent.com/25181517/183345125-9a7cd2e6-6ad6-436f-8490-44c903bef84c.png"
-                alt="Nginx"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-              <Image
-                src="
-                https://user-images.githubusercontent.com/25181517/183911547-990692bc-8411-4878-99a0-43506cdb69cf.png"
-                alt="Google Cloud"
-                width={70}
-                height={70}
-                className="mx-4 my-4"
-              />
-
-
-              
+            <div className="mt-8 space-y-8">
+              {userData.techStack.map(({ group, items }) => (
+                <div key={group}>
+                  <h2 className="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">
+                    {group}
+                  </h2>
+                  <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+                    {items.map(({ name, icon }) => (
+                      <div
+                        key={name}
+                        className="flex flex-col items-center justify-center rounded-lg bg-white shadow-sm border border-gray-200 dark:border-gray-700 p-3 transform hover:-translate-y-1 transition duration-200"
+                      >
+                        <Image src={icon} alt="" width={36} height={36} className="h-9 w-9" />
+                        <span className="mt-2 text-xs font-medium text-gray-700 text-center leading-tight">
+                          {name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
